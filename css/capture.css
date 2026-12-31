@@ -1,0 +1,223 @@
+/* CaptureAnything 的玫瑰配色 */
+.captureanything {
+  --tint: #fff0f5;
+}
+.captureanything .cover {
+  background:
+    radial-gradient(ellipse at 75% 35%, white, transparent 60%), linear-gradient(112deg, #fffafc, #fff0f5);
+}
+.captureanything .canvas {
+  background: linear-gradient(145deg, #fff7fa, #f9dce7);
+}
+.captureanything .steps button {
+  border-color: #e8d4dd;
+}
+.captureanything .steps span,
+.captureanything .blurb p {
+  color: #604750;
+}
+
+/* 门票演示 */
+.captureanything .ca-demo {
+  width: 100%;
+  max-width: 640px;
+  container-type: inline-size;
+  margin: 32px auto 0;
+  text-align: center;
+  position: relative;
+}
+.captureanything .visual .ca-demo {
+  margin-top: 0;
+}
+.ca-art {
+  width: 95%;
+  margin: auto;
+}
+.ca-art svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2cqw 3cqw #54142d10);
+}
+.ca-bar {
+  display: flex;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  margin: 1.7cqw auto 0;
+  padding: 3px;
+}
+.ca-bar button {
+  font-size: clamp(12px, 2.95cqw, 15px);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  min-height: 38px;
+  padding: 0 2.1cqw;
+  border-radius: 12px;
+  color: #665c61;
+  transition:
+    color 0.18s,
+    background-color 0.2s;
+}
+.ca-bar svg {
+  width: clamp(16px, 3.9cqw, 19px);
+  height: auto;
+  transition: transform 0.22s;
+}
+.ca-bar button:hover {
+  background: #be225009;
+  color: #a81c42;
+}
+.ca-bar button:hover svg {
+  transform: translateY(-1px);
+}
+.ca-bar button[aria-pressed="true"] {
+  background: #d1244f13;
+  color: #b41d46;
+}
+.ca-bar button:focus-visible {
+  outline: 2px solid #c32650;
+  outline-offset: 1px;
+}
+.ca-art {
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(article.captureanything, .captureanything .visual):hover .ca-art {
+    transform: translateY(-3px);
+  }
+}
+.ca-sweep,
+.ca-mask {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.ca-note {
+  display: block;
+  margin: 9px auto 0;
+  color: #70535e;
+  font-size: clamp(13px, 3.05cqw, 15px);
+  line-height: 1.55;
+  text-wrap: pretty;
+  min-height: 3.1em;
+  max-width: 38em;
+}
+.ca-note b {
+  font-weight: 600;
+  color: #ab1b43;
+}
+
+/* 截图库主题 */
+.ca-skins {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 0 0;
+}
+.ca-skins span {
+  font-size: 13px;
+  color: #694653;
+  margin-right: 10px;
+}
+.ca-skins button {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+}
+.ca-skins button::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: 0 0 0 2px white;
+}
+.ca-skins button[aria-pressed="true"]::before {
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 4.5px var(--sw);
+}
+
+/* 演示动效 */
+.ca-art .ca-flow {
+  animation: ca-flow 6s ease-in-out infinite alternate;
+}
+@keyframes ca-flow {
+  0%,
+  16% {
+    transform: translateY(0);
+  }
+  85%,
+  100% {
+    transform: translateY(-132px);
+  }
+}
+.ca-art .ca-pulse {
+  animation: ca-pulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes ca-pulse {
+  to {
+    opacity: 0.38;
+  }
+}
+.ca-art .ca-draw {
+  stroke-dasharray: 1;
+}
+
+/* 窄屏与减少动态效果 */
+@container (max-width:375px) {
+  .ca-bar button {
+    flex-direction: column;
+    gap: 4px;
+    min-width: 20cqw;
+    min-height: 48px;
+    padding: 4px 2px;
+  }
+  .ca-bar {
+    gap: 1.5cqw;
+  }
+  .ca-bar svg {
+    width: 18px;
+  }
+  .ca-note {
+    min-height: 4.65em;
+  }
+}
+@media (max-width: 760px) {
+  .captureanything .ca-demo {
+    max-width: 460px;
+  }
+  .captureanything .heading {
+    gap: 10px;
+  }
+  .captureanything .guide {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .captureanything .visual {
+    margin-top: 24px;
+  }
+  .captureanything .ca-note {
+    min-height: 0;
+  }
+  .captureanything .steps button strong {
+    padding-right: 20px;
+    position: relative;
+  }
+  .captureanything .steps [aria-pressed="false"] strong::after {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca-art .ca-flow {
+    transform: translateY(-64px);
+  }
+}

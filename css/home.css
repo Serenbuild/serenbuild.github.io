@@ -1,0 +1,317 @@
+/* 首屏 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 65% 43%, #fffdf7, transparent 54%),
+    linear-gradient(115deg, #f4f1eb 15%, #f5efe5 70%, #f1e8dc);
+  min-height: clamp(440px, 42vw, 800px);
+  display: flex;
+  align-items: center;
+  padding: 4vw var(--page-gutter);
+}
+.hero div {
+  position: relative;
+}
+.hero p {
+  line-height: 1.85;
+  color: #484641;
+  font-size: clamp(15px, 1.2vw, 20px);
+}
+
+/* 首屏的眼睛与丝绸 */
+#air {
+  position: absolute;
+  right: 0;
+  width: 68%;
+  height: 100%;
+  overflow: visible;
+  mask-image: linear-gradient(90deg, transparent 30%, #0002 40%, #000 58%, #000 73%, #0009 87%, transparent);
+}
+#wind {
+  opacity: 0.89;
+}
+#wind g {
+  transform-origin: 580px 280px;
+  animation: billow 11s ease-in-out infinite alternate;
+}
+#wind g + g {
+  animation-delay: -7s;
+  animation-duration: 14s;
+}
+@keyframes billow {
+  to {
+    transform: scaleY(1.09) rotate(-3deg);
+  }
+}
+#wind use {
+  stroke: white;
+  stroke-width: 1.6;
+  stroke-dasharray: 105 1430;
+  animation: drift 18s linear infinite;
+}
+@keyframes drift {
+  to {
+    stroke-dashoffset: -1535;
+  }
+}
+#air.paused * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wind use {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    display: block;
+    padding: 38px var(--page-gutter) 45vw;
+    min-height: 0;
+  }
+  #air {
+    bottom: -5vw;
+    width: 112%;
+    right: 0;
+    height: 56vw;
+  }
+  .hero p {
+    font-size: min(3.7vw, 16px);
+  }
+}
+
+/* 作品集 */
+#work {
+  padding-top: min(7vw, 118px);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8vw;
+}
+article {
+  min-width: 0;
+  padding: min(6.6vw, 106px) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.transtoany,
+.todoanything {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: 38% 59%;
+  gap: 3%;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding: min(8.5vw, 134px) 0;
+}
+.todoanything {
+  border-top: 1px solid #eee;
+  grid-template-columns: 59% 38%;
+}
+.todoanything .picture {
+  grid-area: 1/1;
+}
+.todoanything .story {
+  padding-left: 4%;
+}
+.heading {
+  justify-content: start;
+  container-type: inline-size;
+}
+h3 {
+  font-size: clamp(18px, 1.4vw, 23px);
+  letter-spacing: -0.022em;
+}
+h4 {
+  font-size: clamp(32px, 3.25vw, 53px);
+  line-height: 1.22;
+  letter-spacing: -0.05em;
+  margin: 22px 0 20px;
+}
+.transtoany h4 {
+  font-size: min(3.7vw, 60px);
+}
+.todoanything h4 {
+  font-size: min(3.5vw, 56px);
+}
+h4 span,
+.guide {
+  color: var(--accent);
+  transition: 0.3s;
+}
+.copy {
+  font-size: clamp(16px, 1.35vw, 20px);
+  color: #5b5c60;
+  line-height: 1.75;
+  max-width: 25em;
+}
+.verse {
+  display: block;
+}
+.verse span {
+  display: inline-block;
+}
+.copy:lang(en) {
+  line-height: 1.57;
+}
+h4:lang(en) {
+  line-height: 1.06;
+}
+
+/* 翻开的说明书 */
+.guide {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  translate: -6px;
+}
+article:is(:hover, :focus-within, .reading) .guide {
+  opacity: 1;
+  pointer-events: auto;
+  translate: 0;
+  --turn: -163deg;
+}
+.folio {
+  position: relative;
+  width: 32px;
+  height: 22px;
+  perspective: 95px;
+  transform: rotateX(12deg);
+}
+.folio i {
+  position: absolute;
+  inset: 0 0 0 50%;
+  border-radius: 1px 3px 3px 1px;
+  transform-origin: left;
+  transform: rotateY(-14deg) skewY(-8deg);
+  background: var(--accent);
+  box-shadow: 0 2px 3px #3212;
+  transition: 0.4s;
+}
+.folio .leaf {
+  inset: 1px 1px 2px 50%;
+  background: repeating-linear-gradient(#fff 0 3px, #d7cdbf 3px 4px);
+  border: 3px solid #fcf8ef;
+}
+.folio .left,
+.folio .front,
+.guide:hover .turn {
+  transform: rotateY(var(--turn, -15deg)) skewY(-8deg);
+}
+.folio .left {
+  transition-delay: 0.05s;
+}
+.folio .ribbon {
+  inset: 72% 23% -15% 66%;
+  box-shadow: none;
+}
+@container (max-width:330px) {
+  .guide-name:lang(en) {
+    display: none;
+  }
+  .guide {
+    font-size: 12px;
+  }
+  h3 {
+    font-size: 16px;
+  }
+}
+@container (max-width:275px) {
+  .guide-name {
+    display: none;
+  }
+}
+
+/* 窄屏 */
+@media (max-width: 760px) {
+  #work {
+    padding-top: 50px;
+  }
+  .grid {
+    display: block;
+  }
+  .grid article {
+    padding: 48px 0;
+    display: block;
+    border: 0;
+  }
+  .grid article + article {
+    border-top: 1px solid #eee;
+  }
+  .todoanything .story {
+    padding: 0;
+  }
+  .grid h4 {
+    font-size: clamp(30px, 8.5vw, 44px);
+    margin: 16px 0;
+  }
+  .big {
+    margin: 26px 0 20px;
+    aspect-ratio: 1.5;
+  }
+  .grid .shot {
+    justify-self: center;
+    margin: 0;
+    width: 94%;
+  }
+  .todoanything .big .shot {
+    width: 86%;
+  }
+  .story .tools {
+    margin-top: 18px;
+    gap: 10px;
+  }
+  .enlarge {
+    bottom: -23px;
+    opacity: 1;
+  }
+}
+
+/* 整张卡片可点 */
+.grid article {
+  position: relative;
+}
+.more {
+  position: static;
+  display: inline-block;
+  margin-top: 17px;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--accent);
+}
+.more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.more::before {
+  content: "›";
+  float: right;
+  margin-left: 8px;
+  font: 20px/1 Arial;
+  transition: 0.25s;
+}
+article:hover .more::before {
+  translate: 4px;
+}
+.grid .guide,
+.grid button {
+  z-index: 2;
+}
+.grid h3 a {
+  z-index: 2;
+}
+.grid .guide-name {
+  position: relative;
+}
+.grid article {
+  scroll-margin-top: 15vh;
+}
