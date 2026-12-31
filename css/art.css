@@ -1,0 +1,151 @@
+/* 示意图画框与界面大图 */
+.stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2.25;
+  container-type: inline-size;
+  perspective: 1100px;
+  width: 100%;
+  margin-top: 22px;
+}
+.big {
+  aspect-ratio: 1.7;
+  margin: 0;
+  cursor: zoom-in;
+}
+.shot {
+  width: 88%;
+  justify-self: end;
+  margin-right: 3%;
+  border-radius: 1.7cqw;
+  transform: rotateY(-6deg) rotateX(3deg) rotateZ(-1deg);
+  box-shadow:
+    0 0 0 1px #3211,
+    3px 18px 40px -8px #67271a26,
+    15px 42px 70px -26px #d96a602d;
+  transition: 0.45s;
+}
+.todoanything .shot {
+  width: 81%;
+  justify-self: start;
+  margin-left: 3%;
+  transform: rotateY(6deg) rotateX(3deg) rotateZ(1deg);
+  box-shadow:
+    0 0 0 1px #2221,
+    0 17px 40px -6px #18271a26;
+}
+.big:is(:hover, :focus-visible) .shot {
+  transform: scale(1.025);
+}
+.enlarge {
+  position: absolute;
+  bottom: -30px;
+  color: #666;
+  font-size: 12px;
+  opacity: 0;
+  transition: 0.3s;
+}
+.big:is(:hover, :focus-visible) .enlarge {
+  opacity: 1;
+}
+
+/* PasteAnything：键帽 */
+.keys {
+  display: flex;
+  gap: 2.8cqw;
+  transform: rotateX(24deg) rotateZ(-7deg) scale(0.83) translateY(-10%);
+}
+kbd {
+  display: grid;
+  place-items: center;
+  width: 22cqw;
+  height: 22cqw;
+  background: linear-gradient(145deg, #fffefb 10%, #e0dce0);
+  color: #433a5a;
+  border-radius: 4cqw;
+  font:
+    10cqw Arial,
+    "Noto Sans Symbols 2",
+    sans-serif;
+  box-shadow:
+    inset 2px 2px 4px #fff9,
+    0 1cqw #0001,
+    0 2.6cqw var(--key, #aca6b7),
+    0 3cqw 1.5cqw #241c4240,
+    1.5cqw 6cqw 5cqw #3426453d;
+}
+kbd:last-child {
+  color: white;
+  background: linear-gradient(155deg, #9b86d7, #725ba7);
+  --key: #524079;
+}
+article:is(:hover, :focus-within) kbd {
+  animation: press 0.56s;
+}
+.keys kbd:nth-child(2) {
+  animation-delay: 0.09s !important;
+}
+.keys kbd:last-child {
+  animation-delay: 0.18s !important;
+}
+@keyframes press {
+  45% {
+    translate: 0 1.6cqw;
+  }
+}
+
+/* ViaAnything：分流线路 */
+.route {
+  width: 85%;
+  filter: drop-shadow(0 10px 12px #25485d1c);
+}
+.trace {
+  stroke-dasharray: 22 510;
+  opacity: 0;
+}
+article:is(:hover, :focus-within) .trace {
+  animation: trace 1.2s ease-out;
+}
+@keyframes trace {
+  0% {
+    stroke-dashoffset: 25;
+  }
+  12%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -470;
+  }
+}
+
+/* Excalidraw：手绘白板 */
+.board {
+  width: 71%;
+  border-radius: 1cqw;
+  background:
+    radial-gradient(#705d462e 0.8px, transparent 1px) 0 0/2.1cqw 2.1cqw,
+    #fffdf8;
+  box-shadow:
+    0 0 0 1px #b3926f22,
+    0 3px #ebdfd0,
+    0 16px 32px -5px #6c4c2829;
+  transform: rotate(-5deg);
+  transition: 0.4s;
+}
+.board svg {
+  display: block;
+  width: 100%;
+}
+article:is(:hover, :focus-within) .board {
+  transform: translateY(-2%);
+}
+article:is(:hover, :focus-within) .pen {
+  stroke-dasharray: 470;
+  animation: ink 1.05s ease-out;
+}
+@keyframes ink {
+  from {
+    stroke-dashoffset: 470;
+  }
+}
