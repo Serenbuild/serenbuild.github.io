@@ -139,7 +139,6 @@ export const apps = [
     accent: '#d1244f',
     requires: 'macOS 14+ · Apple Silicon / Intel',
     preview: true,
-    untestedOnIntel: true,
     what: {
       zh: 'Mac 截图工具，也能取字、截长图和录屏。',
       en: 'A screenshot tool for the Mac that also copies text, captures long pages and records your screen.',
@@ -264,7 +263,6 @@ export const apps = [
     accent: '#2a6281',
     requires: 'macOS 14+ · Apple Silicon / Intel',
     preview: true,
-    untestedOnIntel: true,
     what: {
       zh: '代理启动器。让单个应用走指定的 HTTP 或 SOCKS5 代理，不改动系统代理。',
       en: 'A launcher that starts one app through the HTTP or SOCKS5 proxy you choose, without touching the system proxy.',

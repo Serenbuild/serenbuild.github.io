@@ -57,7 +57,7 @@ const tools = () => [
 
 const hint = () => {
   const { scenario, howTo } = tools()[state.captureTool];
-  return `<b>${tr('功能示意', 'Demo')}</b>  ·  ${currentApp() ? howTo : scenario}`;
+  return currentApp() ? `<b>${tr('功能示意', 'Demo')}</b>  ·  ${howTo}` : scenario;
 };
 
 // 海报定义为 #ca-night，截图库的缩略图也引用它

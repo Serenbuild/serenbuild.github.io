@@ -1,6 +1,6 @@
 // 首页：首屏与作品集。
 import { apps } from './apps.js';
-import { artwork, artworkControls, hasWindow } from './art/index.js';
+import { artwork, hasWindow, windowControls } from './art/index.js';
 import { heroArt, pauseWhenHidden } from './art/hero.js';
 import { $, $$ } from './dom.js';
 import { pick, tr } from './i18n.js';
@@ -33,18 +33,15 @@ const guideLink = (app) => {
 function card(app) {
   const { title, text } = pick(app.card);
   const more = tr('了解详情', 'Explore');
-  // 有界面大图的应用占整行，切换按钮跟着文字走
-  const controls = artworkControls(app);
-  const wide = hasWindow(app);
   return `<article id="${app.slug}-card" class="${app.slug}" style="--accent:${app.accent}">
     <div class="story">
       <div class="heading"><h3><a href="${appLink(app)}">${app.name}</a></h3>${guideLink(app)}</div>
       <h4>${title[0]}<br><span>${title[1]}</span></h4>
       <p class="copy">${text}</p>
       <a href="${appLink(app)}" class="more" aria-label="${app.name} · ${more}">${more}</a>
-      ${wide ? controls : ''}
+      ${hasWindow(app) ? `<div class="tools">${windowControls(app)}</div>` : ''}
     </div>
-    <div class="picture">${artwork(app)}${wide ? '' : controls}</div>
+    <div class="picture">${artwork(app)}</div>
   </article>`;
 }
 

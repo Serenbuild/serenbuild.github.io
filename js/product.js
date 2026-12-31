@@ -1,11 +1,15 @@
 // 详情页：封面、分步说明、下载。
-import { artwork, artworkControls } from './art/index.js';
+import { artwork, windowControls } from './art/index.js';
 import { sceneFor } from './art/scenes.js';
 import { captureThemePicker } from './capture/library.js';
 import { $, $$, externalLink, markPressed } from './dom.js';
 import { pick, tr } from './i18n.js';
 import { currentApp, readmeLink, sectionLink } from './router.js';
 import { state } from './state.js';
+
+// 示意图的说明只放在详情页。门票演示自带说明，没有 caption
+const caption = (app) =>
+  app.caption ? `<div class="tools"><small>${pick(app.caption)}</small>${windowControls(app)}</div>` : '';
 
 const cover = (app, { title, intro }) => `
   <div class="cover"><section>
@@ -16,7 +20,7 @@ const cover = (app, { title, intro }) => `
       <p>${intro}</p>
       <a class="cta" href="${sectionLink('download')}">${tr('获取 Mac 版', 'Get the app')}</a>
     </div>
-    <div class="visual">${artwork(app)}${artworkControls(app)}</div>
+    <div class="visual">${artwork(app)}${caption(app)}</div>
   </section></div>`;
 
 const stepButton = ([title, text], i) =>
@@ -39,26 +43,9 @@ const walkthrough = (app, { heading, steps }) => `
     </div>
   </section>`;
 
-function releaseNote({ preview, untestedOnIntel }) {
-  const notes = [
-    preview
-      ? tr(
-          '预览版，未经 Apple 公证，首次打开时可能会被 macOS 拦下。',
-          'Preview build. It isn’t notarized by Apple, so macOS may block the first launch.',
-        )
-      : tr(
-          '未经 Apple 公证，首次打开时可能会被 macOS 拦下。',
-          'It isn’t notarized by Apple, so macOS may block the first launch.',
-        ),
-    untestedOnIntel &&
-      tr('Intel 版暂未在真机验证。', 'The Intel build hasn’t been tried on Intel hardware yet.'),
-  ];
-  return notes.filter(Boolean).join(tr('', ' '));
-}
-
 const download = (app) => `
   <section id="download">
-    <div><small>${app.requires}</small><h2>${app.name}</h2><p>${releaseNote(app)}</p></div>
+    <div><small>${app.requires}</small><h2>${app.name}</h2>${app.preview ? `<p>${tr('预览版', 'Preview build')}</p>` : ''}</div>
     <div class="files">
       <div>${externalLink(`${app.repo}/releases`, tr('查看发行版本', 'View releases'), 'dmg')}</div>
       <div>${externalLink(readmeLink(app), tr('使用说明', 'User guide'))}${externalLink(app.repo, 'GitHub ↗')}</div>

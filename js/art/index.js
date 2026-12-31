@@ -41,11 +41,8 @@ export function artwork(app) {
   return `<button class="stage big" data-action="zoom" data-value="${app.slug}" aria-label="${tr('放大查看', 'Enlarge')} ${app.name}"><img class="shot" alt="${app.name}"><span class="enlarge">${tr('放大查看', 'View full size')}</span></button>`;
 }
 
-/** 示意图的说明文字与切换按钮。门票演示自带工具栏，不需要这一行。 */
-export const artworkControls = (app) =>
-  app.caption
-    ? `<div class="tools"><small>${pick(app.caption)}</small>${windows[app.slug]?.controls() ?? ''}</div>`
-    : '';
+/** 界面大图的切换按钮，其他主视觉没有。 */
+export const windowControls = ({ slug }) => windows[slug]?.controls() ?? '';
 
 /** 按当前选择更新界面图、按钮状态和强调色。页面渲染后与每次切换时调用。 */
 export function refreshWindows() {
